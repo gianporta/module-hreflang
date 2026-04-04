@@ -1,0 +1,32 @@
+<?xml version="1.0"?>
+
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Config:etc/system_file.xsd">
+    <system>
+        <section id="web">
+            <tab>general</tab>
+            <group id="seo">
+                <field id="use_hreflangs" translate="label" type="select" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Use alternative languages meta tags</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="hreflang" translate="label comment" sortOrder="30" showInDefault="0" showInWebsite="0" showInStore="1">
+                    <label>Hreflang value</label>
+                    <frontend_model>MageOS\Hreflang\Block\Adminhtml\Form\Field\Hreflang</frontend_model>
+                    <backend_model>Magento\Config\Model\Config\Backend\Serialized\ArraySerialized</backend_model>
+                    <comment><![CDATA[Insert single or multiple hreflang value for this scope, check documentation <a href="https://developers.google.com/search/docs/specialty/international/localized-versions" target="_blank">here</a>.]]></comment>
+                    <depends>
+                        <field id="web/seo/use_hreflangs">1</field>
+                    </depends>
+                </field>
+                <field id="hreflang_message" translate="label comment" sortOrder="30" showInDefault="1" showInWebsite="1" showInStore="0">
+                    <label>Hreflang value</label>
+                    <frontend_model>MageOS\Hreflang\Block\Adminhtml\Form\Field\HreflangMessage</frontend_model>
+                    <comment><![CDATA[Insert single or multiple hreflang value on store view scope. Check hreflang documentation <a href="https://developers.google.com/search/docs/specialty/international/localized-versions" target="_blank">here</a>.]]></comment>
+                    <depends>
+                        <field id="web/seo/use_hreflangs">1</field>
+                    </depends>
+                </field>
+            </group>
+        </section>
+    </system>
+</config>
