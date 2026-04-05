@@ -2,7 +2,6 @@
 namespace MageOS\Hreflang\Model\Retriever;
 
 use Magento\Catalog\Api\ProductRepositoryInterface;
-use Magento\Store\Model\Store;
 use MageOS\Hreflang\Api\HreflangRetrieverInterface;
 
 class ProductHreflangRetriever implements HreflangRetrieverInterface

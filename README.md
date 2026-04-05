@@ -1,7 +1,7 @@
 # MageOS Hreflang Module for Magento
 
 ## 🚀 Features
-This modules adds locale identification management for urls
+This module adds locale identification management for urls
 - cms pages
 - product pages
 - category pages

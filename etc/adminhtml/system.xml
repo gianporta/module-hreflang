@@ -26,6 +26,13 @@
                         <field id="web/seo/use_hreflangs">1</field>
                     </depends>
                 </field>
+                <field id="use_sitemap_hreflangs" translate="label" type="select" sortOrder="40" showInDefault="1" showInWebsite="1" showInStore="0">
+                    <label>Alternative languages meta tags sitemap specification</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <depends>
+                        <field id="web/seo/use_hreflangs">1</field>
+                    </depends>
+                </field>
             </group>
         </section>
     </system>
