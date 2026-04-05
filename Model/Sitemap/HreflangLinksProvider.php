@@ -33,6 +33,14 @@ class HreflangLinksProvider
         foreach ($websiteStores as $store) {
             $locales = $this->hreflangCodeResolver->getCodesForStore($store);
             $baseUrl = rtrim($store->getBaseUrl(), '/') . '/';
+
+            // Homepage — the StoreUrl sitemap item provider emits url='' (empty string).
+            // _getUrl('') in Sitemap prepends the store base URL, producing the same
+            // trailing-slash URL we build here, so the map key '' is correct.
+            foreach ($locales as $locale) {
+                $map[''][$locale] = $baseUrl;
+            }
+
             $this->mergeEntityType(
                 $currentCategories,
                 $this->categoryFactory->create()->getCollection($store->getId()) ?: [],

@@ -2,26 +2,24 @@
 
 namespace MageOS\Hreflang\Model\Retriever;
 
+use MageOS\Hreflang\Api\HreflangRetrieverInterface;
 use Magento\Framework\App\Request\Http as HttpRequest;
-use Magento\Store\Model\StoreManagerInterface;
 
 class HreflangService
 {
     public function __construct(
         private readonly HttpRequest $request,
-        private readonly StoreManagerInterface $storeManager,
         private readonly array $retrievers
     ) {}
-    public function getAlternativeUrl($store)
+
+    public function getAlternativeUrl($store): string
     {
         foreach ($this->retrievers as $path => $retriever) {
             if ($this->request->getFullActionName() === $path) {
-                if ($retriever !== false) {
-                    $id = $this->retrieveEntityId($path);
-                    return $retriever->getUrl($id, $store);
-                } else {
-                    return $this->storeManager->getStore($store->getId())->getBaseUrl();
+                if (!$retriever instanceof HreflangRetrieverInterface) {
+                    return '';
                 }
+                return $retriever->getUrl($this->retrieveEntityId($path), $store);
             }
         }
         return '';
@@ -29,9 +27,9 @@ class HreflangService
 
     public function retrieveEntityId($path): string
     {
-        if ($path === "cms_page_view") {
+        if ($path === 'cms_page_view') {
             return $this->request->getParam('page_id');
         }
-        return $this->request->getParam('id');
+        return $this->request->getParam('id') ?? '';
     }
 }
