@@ -1,4 +1,5 @@
 <?php
+declare(strict_types=1);
 
 namespace MageOS\Hreflang\Model;
 
@@ -84,9 +85,14 @@ class Sitemap extends \Magento\Sitemap\Model\Sitemap
 
     protected function _initSitemapItems(): void
     {
+
         $this->deployXsl();
 
         parent::_initSitemapItems();
+
+        if (!$this->isSitemapHreflangEnabled()) {
+            return;
+        }
 
         $xhtmlNs = $this->isSitemapHreflangEnabled()
             ? ' ' . self::XHTML_NAMESPACE
@@ -102,27 +108,7 @@ class Sitemap extends \Magento\Sitemap\Model\Sitemap
             $xhtmlNs . '>' .
             PHP_EOL;
 
-        if (!$this->isSitemapHreflangEnabled()) {
-            return;
-        }
-
         $this->hreflangMap = $this->hreflangLinksProvider->buildMap((int) $this->getStoreId());
-    }
-
-    private function deployXsl(): void
-    {
-        $sourcePath = $this->moduleDir->getDir('MageOS_Hreflang') . '/' . self::XSL_SOURCE_RELATIVE;
-        $xslContent = @file_get_contents($sourcePath);
-
-        if ($xslContent === false) {
-            return;
-        }
-
-        $targetDir = dirname(self::XSL_PUB_RELATIVE);
-        if (!$this->_directory->isExist($targetDir)) {
-            $this->_directory->create($targetDir);
-        }
-        $this->_directory->writeFile(self::XSL_PUB_RELATIVE, $xslContent);
     }
 
     protected function _getSitemapRow(
@@ -167,6 +153,38 @@ class Sitemap extends \Magento\Sitemap\Model\Sitemap
         }
 
         return str_replace('</url>', $hreflangXml . '</url>', $xml);
+    }
+
+    /**
+     * Deploy the module's XSL stylesheet
+     */
+    private function deployXsl(): void
+    {
+        $sourcePath = $this->moduleDir->getDir('MageOS_Hreflang') . '/' . self::XSL_SOURCE_RELATIVE;
+
+        if (!is_readable($sourcePath)) {
+            return;
+        }
+
+        $xslContent = file_get_contents($sourcePath);
+        if ($xslContent === false) {
+            return;
+        }
+
+        $targetDir = dirname(self::XSL_PUB_RELATIVE);
+        if (!$this->_directory->isExist($targetDir)) {
+            $this->_directory->create($targetDir);
+        }
+
+        // Skip write when content is already up-to-date.
+        if ($this->_directory->isExist(self::XSL_PUB_RELATIVE)) {
+            $existing = $this->_directory->readFile(self::XSL_PUB_RELATIVE);
+            if ($existing === $xslContent) {
+                return;
+            }
+        }
+
+        $this->_directory->writeFile(self::XSL_PUB_RELATIVE, $xslContent);
     }
 
     private function isSitemapHreflangEnabled(): bool

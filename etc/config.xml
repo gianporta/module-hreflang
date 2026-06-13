@@ -1,0 +1,20 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * MageOS_Hreflang - Locale identification management for URLs
+ *
+ * @copyright Copyright (c) MageOS (https://mage-os.org/)
+ * @license   https://opensource.org/licenses/MIT MIT License
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Store:etc/config.xsd">
+    <default>
+        <web>
+            <seo>
+                <use_hreflangs>0</use_hreflangs>
+                <use_sitemap_hreflangs>0</use_sitemap_hreflangs>
+                <hreflang_xdefault_store></hreflang_xdefault_store>
+            </seo>
+        </web>
+    </default>
+</config>

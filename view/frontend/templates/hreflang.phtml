@@ -1,10 +1,16 @@
 <?php
-/** @var $hreflangManagement \MageOS\Hreflang\ViewModel\Hreflang */
-$hreflangManagement = $block->getData("hreflang");
-$alternativeUrls = $hreflangManagement->getAlternativeUrls();
+/**
+ * @var \MageOS\Hreflang\ViewModel\Hreflang $viewModel
+ * @var \Magento\Framework\Escaper $escaper
+ */
+$viewModel = $block->getData('view_model');
+if (!$viewModel instanceof \MageOS\Hreflang\ViewModel\Hreflang) {
+    return;
+}
+$alternativeUrls = $viewModel->getAlternativeUrls();
 ?>
 <?php if ($alternativeUrls): ?>
     <?php foreach ($alternativeUrls as $hrefLang => $url): ?>
-        <link rel="alternate" hreflang="<?php echo $hrefLang ?>" href="<?php echo $url ?>" />
-    <?php endforeach; ?>
+        <link rel="alternate" hreflang="<?= $escaper->escapeHtmlAttr($hrefLang) ?>" href="<?= $escaper->escapeUrl($url) ?>" />
+    <?php endforeach ?>
 <?php endif ?>

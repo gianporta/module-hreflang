@@ -2,13 +2,11 @@
 
 <config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
     <preference for="Magento\Sitemap\Model\Sitemap" type="MageOS\Hreflang\Model\Sitemap"/>
-    <type name="MageOS\Hreflang\Model\Retriever\HreflangService">
+    <preference for="MageOS\Hreflang\Api\HreflangRetrieverInterface" type="MageOS\Hreflang\Model\Retriever\HomepageHreflangRetriever"/>
+    <type name="Magento\Framework\Console\CommandList">
         <arguments>
-            <argument name="retrievers" xsi:type="array">
-                <item name="catalog_product_view" xsi:type="object">MageOS\Hreflang\Model\Retriever\ProductHreflangRetriever</item>
-                <item name="catalog_category_view" xsi:type="object">MageOS\Hreflang\Model\Retriever\CategoryHreflangRetriever</item>
-                <item name="cms_page_view" xsi:type="object">MageOS\Hreflang\Model\Retriever\CmsPageHreflangRetriever</item>
-                <item name="cms_index_index" xsi:type="object">MageOS\Hreflang\Model\Retriever\HomepageHreflangRetriever</item>
+            <argument name="commands" xsi:type="array">
+                <item name="hreflang_validate" xsi:type="object">MageOS\Hreflang\Console\Command\ValidateHreflang</item>
             </argument>
         </arguments>
     </type>

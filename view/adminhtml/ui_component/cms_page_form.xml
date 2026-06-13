@@ -2,16 +2,14 @@
 
 <form xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Ui:etc/ui_configuration.xsd">
     <fieldset name="search_engine_optimisation" sortOrder="20">
-        <field name="meta_identifier" formElement="input">
-            <argument name="data" xsi:type="array">
-                <item name="config" xsi:type="array">
-                    <item name="source" xsi:type="string">page</item>
-                </item>
-            </argument>
+        <field name="meta_identifier" sortOrder="60" formElement="input">
             <settings>
                 <dataType>text</dataType>
                 <label translate="true">Hreflang association identifier</label>
                 <dataScope>meta_identifier</dataScope>
+                <validation>
+                    <rule name="max_text_length" xsi:type="number">255</rule>
+                </validation>
             </settings>
         </field>
     </fieldset>

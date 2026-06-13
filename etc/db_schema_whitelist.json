@@ -2,6 +2,9 @@
   "cms_page": {
     "column": {
       "meta_identifier": true
+    },
+    "index": {
+      "CMS_PAGE_META_IDENTIFIER": true
     }
   }
 }

@@ -1,11 +1,16 @@
 <?php
+declare(strict_types=1);
+
 namespace MageOS\Hreflang\Block\Adminhtml\Form\Field;
 
 use Magento\Config\Block\System\Config\Form\Field\FieldArray\AbstractFieldArray;
 
 class Hreflang extends AbstractFieldArray
 {
-    protected function _prepareToRender()
+    /**
+     * @inheritdoc
+     */
+    protected function _prepareToRender(): void
     {
         $this->addColumn(
             'hreflang',

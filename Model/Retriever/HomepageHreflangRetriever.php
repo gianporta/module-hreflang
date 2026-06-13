@@ -1,4 +1,5 @@
 <?php
+declare(strict_types=1);
 
 namespace MageOS\Hreflang\Model\Retriever;
 
@@ -7,7 +8,10 @@ use MageOS\Hreflang\Api\HreflangRetrieverInterface;
 
 class HomepageHreflangRetriever implements HreflangRetrieverInterface
 {
-    public function getUrl($identifier, $store): string
+    /**
+     * @inheritdoc
+     */
+    public function getUrl(string|int $identifier, Store $store): string
     {
         return $store->getBaseUrl();
     }

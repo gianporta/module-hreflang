@@ -4,6 +4,7 @@
     <system>
         <section id="web">
             <tab>general</tab>
+            <resource>MageOS_Hreflang::config</resource>
             <group id="seo">
                 <field id="use_hreflangs" translate="label" type="select" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1">
                     <label>Use alternative languages meta tags</label>
@@ -18,7 +19,7 @@
                         <field id="web/seo/use_hreflangs">1</field>
                     </depends>
                 </field>
-                <field id="hreflang_message" translate="label comment" sortOrder="30" showInDefault="1" showInWebsite="1" showInStore="0">
+                <field id="hreflang_message" translate="label comment" sortOrder="35" showInDefault="1" showInWebsite="1" showInStore="0">
                     <label>Hreflang value</label>
                     <frontend_model>MageOS\Hreflang\Block\Adminhtml\Form\Field\HreflangMessage</frontend_model>
                     <comment><![CDATA[Insert single or multiple hreflang value on store view scope. Check hreflang documentation <a href="https://developers.google.com/search/docs/specialty/international/localized-versions" target="_blank">here</a>.]]></comment>
@@ -26,9 +27,17 @@
                         <field id="web/seo/use_hreflangs">1</field>
                     </depends>
                 </field>
-                <field id="use_sitemap_hreflangs" translate="label" type="select" sortOrder="40" showInDefault="1" showInWebsite="1" showInStore="0">
+                <field id="use_sitemap_hreflangs" translate="label" type="select" sortOrder="40" showInDefault="1" showInWebsite="1" showInStore="1">
                     <label>Alternative languages meta tags sitemap specification</label>
                     <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <depends>
+                        <field id="web/seo/use_hreflangs">1</field>
+                    </depends>
+                </field>
+                <field id="hreflang_xdefault_store" translate="label comment" type="select" sortOrder="50" showInDefault="0" showInWebsite="1" showInStore="0">
+                    <label>x-default store</label>
+                    <source_model>Magento\Config\Model\Config\Source\Store</source_model>
+                    <comment><![CDATA[Store view whose URL will be used as the <code>x-default</code> hreflang target. Leave empty to omit x-default.]]></comment>
                     <depends>
                         <field id="web/seo/use_hreflangs">1</field>
                     </depends>

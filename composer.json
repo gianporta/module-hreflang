@@ -1,6 +1,6 @@
 {
     "name": "mage-os/module-hreflang",
-    "description": "Locale identification management for urls",
+    "description": "Locale identification management for URLs",
     "type": "magento2-module",
     "license": [
         "MIT"

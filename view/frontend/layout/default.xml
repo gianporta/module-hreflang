@@ -4,7 +4,7 @@
     <referenceContainer name="head.additional">
         <block name="hreflang_seo" template="MageOS_Hreflang::hreflang.phtml" ifconfig="web/seo/use_hreflangs">
             <arguments>
-                <argument xsi:type="object" name="hreflang">MageOS\Hreflang\ViewModel\Hreflang</argument>
+                <argument xsi:type="object" name="view_model">MageOS\Hreflang\ViewModel\Hreflang</argument>
             </arguments>
         </block>
     </referenceContainer>

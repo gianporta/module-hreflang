@@ -3,6 +3,9 @@
 <schema xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
         xsi:noNamespaceSchemaLocation="urn:magento:framework:Setup/Declaration/Schema/etc/schema.xsd">
     <table name="cms_page" resource="default" engine="innodb" comment="CMS Page Table">
-        <column xsi:type="varchar" name="meta_identifier" nullable="true" length="255" comment="Page meta identifier"/>
+        <column xsi:type="varchar" name="meta_identifier" nullable="true" length="255" comment="Page hreflang association identifier"/>
+        <index referenceId="CMS_PAGE_META_IDENTIFIER" indexType="btree">
+            <column name="meta_identifier"/>
+        </index>
     </table>
 </schema>
